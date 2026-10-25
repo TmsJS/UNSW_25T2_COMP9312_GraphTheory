@@ -1,0 +1,22 @@
+bool hasCcChanged(G, u, v):
+    removeEdge(G, u, v)  # Temporarily remove edge (u, v)
+    visited = set()      # a set used for recording all the nodes vertex u can connect
+    dfs(G, u, visited)   # Use dfs to fill visited set & check if there's another path(u,v)
+    addEdge(G, u, v)     # Restore edge if needed
+    return (v not in visited)   
+
+    # if vertex v isn't in u's connected set, which means there isn't another path(u,v), the number of connected components will change, return True; otherwise, False
+
+void dfs(G, node, visited):
+    visited.add(node)   #Record all the nodes vertex u can connect by dfs
+    for neighbor in G[node]:
+        if neighbor not in visited:
+            dfs(G, neighbor, visited)
+
+void removeEdge(G, u, v):
+    G[u].remove(v)
+    G[v].remove(u)
+
+void addEdge(G, u, v):
+    G[u].append(v)
+    G[v].append(u)
